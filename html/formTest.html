@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Selenium Practice Form</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            width: 400px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 9px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .option input {
+            width: auto;
+            margin: 0;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            color: white;
+        }
+
+        #submit {
+            background: #2196F3;
+        }
+
+        #reset {
+            background: #777;
+        }
+
+        #disabledBtn {
+            background: gray;
+            cursor: not-allowed;
+        }
+
+        #result {
+            margin-top: 15px;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2 id="test">Selenium Test Form</h2>
+
+    <form id="testForm">
+
+        <!-- Text -->
+        <label>Full Name</label>
+        <input type="text" id="name" placeholder="Enter name" disabled>
+
+        <!-- Email -->
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter email">
+
+        <!-- Password -->
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+
+        <!-- Number -->
+        <label>Age</label>
+        <input type="number" id="age" min="18" max="60">
+
+        <!-- Dropdown -->
+        <label>Course</label>
+        <select id="course">
+            <option value="">Select Course</option>
+            <option value="bca">BCA</option>
+            <option value="btech">B.Tech</option>
+            <option value="mca">MCA</option>
+        </select>
+
+        <!-- Radio -->
+        <label>Gender</label>
+
+        <div class="option">
+            <input type="radio" id="male" name="gender" value="Male">
+            <label for="male">Male</label>
+        </div>
+
+        <div class="option">
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female">Female</label>
+        </div>
+
+        <!-- Checkbox -->
+        <label>Skills</label>
+
+        <div class="option">
+            <input type="checkbox" id="html" value="HTML">
+            <label for="html">HTML</label>
+        </div>
+
+        <div class="option">
+            <input type="checkbox" id="css" value="CSS">
+            <label for="css">CSS</label>
+        </div>
+
+        <div class="option">
+            <input type="checkbox" id="java" value="Java">
+            <label for="java">Java</label>
+        </div>
+
+        <!-- Date -->
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+
+        <!-- Textarea -->
+        <label>Address</label>
+        <textarea id="address" rows="3" placeholder="Enter address"></textarea>
+
+        <!-- Buttons -->
+        <button type="submit" id="submit">Submit</button>
+
+        <button type="reset" id="reset">Reset</button>
+
+        <button type="button" id="disabledBtn" disabled>
+            Disabled Button
+        </button>
+
+        <p id="result"></p>
+
+    </form>
+</div>
+
+<script>
+    document.getElementById("testForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        document.getElementById("result").innerText =
+            "Form Submitted Successfully!";
+    });
+</script>
+
+</body>
+</html>
